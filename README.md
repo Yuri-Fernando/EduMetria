@@ -1,6 +1,11 @@
-# 📐 EduMetria
+# 📐 EduMetria — medição educacional rastreável, do instrumento psicométrico ao acompanhamento escolar com revisão humana
 
 ### Python · R/mirt · lavaan · TRI (2PL/GRM/3PL) · TCT · DIF · Linking · CAT · FastAPI · PostgreSQL/RLS · OpenTelemetry
+
+[![ci](https://github.com/Yuri-Fernando/EduMetria/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuri-Fernando/EduMetria/actions/workflows/ci.yml)
+![testes](https://img.shields.io/badge/testes-119-0a8a0a)
+![paridade](https://img.shields.io/badge/paridade-R%2Fmirt-2a78d6)
+![versão](https://img.shields.io/badge/vers%C3%A3o-v0.4.0-4a5563) ![license](https://img.shields.io/badge/license-MIT-4a5563)
 
 ## Status
 
@@ -17,6 +22,8 @@ tracing OpenTelemetry + Prometheus/Grafana/Jaeger, CRUD editorial com imutabilid
 **verificadas** contra o código real do ThemisAI, AegisLLM e Argus, relatório PDF · v0.3.0 (P2): trilha B com microdados do
 ENEM, linking longitudinal, CAT, bifator/testlet, 3PL/GPCM, multinível, desenho de impacto e
 [notebook end-to-end](notebooks/edumetria_end_to_end.ipynb). Detalhes em [CHANGELOG.md](CHANGELOG.md).
+
+---
 
 ## Descrição / Contexto
 
@@ -42,6 +49,22 @@ dados inválidos e vazamento temporal, e se os escores **agregam** valor prediti
 > com resultados reproduzíveis por manifesto. **O que ainda não mostra:** validade do instrumento em
 > contexto real ou efeito sobre permanência — isso exige dados reais, especialistas e estudo de impacto.
 > Itens autorais e ilustrativos; pareceres de juízes simulados; nenhum dado de estudante real.
+
+---
+
+## 🧭 Origem do Projeto
+
+O EduMetria nasceu de um plano mestre de prova de conceito (versão pública v1.1 em [`docs/plano/`](docs/plano/)),
+que definiu o núcleo psicométrico, a separação entre medida, sinal e risco, e o fluxo controlado com revisão humana.
+A implementação seguiu fases com evidência registrada no [CHANGELOG.md](CHANGELOG.md):
+
+1. **P0 (v0.1.0)** — núcleo psicométrico, simulação com gabarito conhecido, qualidade de dados, registry e API;
+2. **P1 (v0.2.0)** — plataforma, governança (PostgreSQL/RLS, OIDC, OpenTelemetry) e integrações verificadas;
+3. **P2 (v0.3.0)** — dados públicos reais (ENEM 2023), linking, CAT, modelos alternativos, desenho de impacto e notebook;
+4. **EduMetria Social (v0.4.0)** — Visão do Educador para o AI4Good 2027.
+
+Decisões que divergiram do plano foram registradas: motor TRI nativo em Python com mirt como referência de paridade
+([ADR-002](docs/adr/ADR-002-r-e-python.md)) e SQLite em vez de PostgreSQL na PoC inicial ([ADR-011](docs/adr/ADR-011-sqlite-na-poc.md)).
 
 ---
 
@@ -403,6 +426,20 @@ Resumo — detalhes em [ROADMAP.md](ROADMAP.md):
 
 ---
 
+## 🕓 Histórico e Mudanças
+
+| Versão | Data | O que mudou |
+|---|---|---|
+| v0.4.0 | 2026-11-07 | EduMetria Social: Visão do Educador (AI4Good 2027) |
+| v0.3.1 | 2026-09-29 | Galeria de telas reais e correções de observabilidade |
+| v0.3.0 | 2026-09-29 | P2: dados reais, linking, CAT, modelos alternativos, impacto e notebook |
+| v0.2.0 | 2026-09-29 | P1: plataforma, governança e integrações verificadas |
+| v0.1.0 | 2026-09-28 | P0: núcleo psicométrico, evidências e fluxo controlado |
+
+Histórico: [CHANGELOG.md](CHANGELOG.md) (documento mestre) · [WORKLOG.md](WORKLOG.md) · [AGENTS.md](AGENTS.md).
+
+---
+
 ## 🔮 Próximos Passos
 
 1. Controle de exposição Sympson-Hetter no CAT e banco maior de itens;
@@ -412,7 +449,7 @@ Resumo — detalhes em [ROADMAP.md](ROADMAP.md):
 
 ---
 
-## ▶️ Como Rodar
+## ▶️ Como rodar localmente
 
 ```bash
 pip install -r requirements.txt
@@ -446,7 +483,7 @@ Paridade com R (opcional): `EDUMETRIA_RSCRIPT=<caminho do Rscript>`, `EDUMETRIA_
 
 ---
 
-## Estrutura
+## 📁 Estrutura do repositório
 
 ```text
 EduMetria/
@@ -467,7 +504,37 @@ EduMetria/
 └── docs/               adr/ · methodology/ · impact/ · runbooks/ · presentation/ · plano/ · ai4good2027/
 ```
 
-Histórico: [CHANGELOG.md](CHANGELOG.md) (documento mestre) · [WORKLOG.md](WORKLOG.md) · [AGENTS.md](AGENTS.md).
+---
+
+## 📚 Documentação
+
+| Documento | Conteúdo |
+|---|---|
+| [CHANGELOG.md](CHANGELOG.md) | Documento mestre de histórico por versão |
+| [ROADMAP.md](ROADMAP.md) | Escopo e fases (P0, P1, P2) |
+| [WORKLOG.md](WORKLOG.md) | Log por sessão de trabalho |
+| [docs/adr/](docs/adr/) | Decisões de arquitetura (ADR-001 a ADR-015) |
+| [docs/methodology/](docs/methodology/) | Metodologia (psicometria, risco preditivo, estudos P2) |
+| [docs/impact/](docs/impact/) | Estudo de impacto (desenho e materiais) |
+| [docs/runbooks/](docs/runbooks/) | Runbooks operacionais |
+| [docs/presentation/](docs/presentation/) | Material de apresentação e roteiros de demonstração |
+| [docs/ai4good2027/](docs/ai4good2027/) | Documentação do EduMetria Social para o AI4Good 2027 |
+| [docs/plano/](docs/plano/) | Plano mestre (versão pública v1.1) |
+| [notebooks/edumetria_end_to_end.ipynb](notebooks/edumetria_end_to_end.ipynb) | Notebook end-to-end executado |
+
+---
+
+## ⚠️ Limitações
+
+- **Validade em contexto real não demonstrada:** o estudo usa simulação com gabarito conhecido; validade do instrumento
+  e efeito sobre permanência exigem dados reais, especialistas e estudo de impacto.
+- **Dependem de parceria e não foram realizados:** piloto com escolas, educadores e juízes reais, entrevistas cognitivas
+  e execução do estudo de impacto.
+- **Planejado, ainda não implementado:** Sympson-Hetter no CAT, migrations com Alembic, linking com dados reais entre
+  edições do ENEM e calibração purificada entre escolas no sinal por eixo.
+- Itens autorais e ilustrativos, não revisados por especialistas; pareceres de juízes simulados.
+- A escala interna (θ~N(0,1)) não é comparável a SAEB, ENEM ou PISA; a comparação com o ENEM é de ordenação.
+- Testes de paridade com R e de PostgreSQL/RLS são pulados (e reportados) quando o ambiente não tem R/mirt ou PostgreSQL.
 
 ---
 
@@ -481,6 +548,8 @@ Histórico: [CHANGELOG.md](CHANGELOG.md) (documento mestre) · [WORKLOG.md](WORK
 | Planejado | Sympson-Hetter no CAT, Alembic, linking com dados reais entre edições, calibração purificada entre escolas no sinal por eixo |
 | Depende de parceria | piloto, educadores e juízes reais, entrevistas cognitivas, execução do estudo de impacto |
 
+---
+
 ## Contexto / Observações
 
 - Código público, sem dados ou credenciais reais; tokens em `configs/demo_users.yaml` são fictícios.
@@ -491,10 +560,15 @@ Histórico: [CHANGELOG.md](CHANGELOG.md) (documento mestre) · [WORKLOG.md](WORK
   não monta arquivos — rode o compose a partir de uma cópia local.
 - Referências normativas (LGPD, Enunciado ANPD 1/2023) orientam o desenho; não há parecer jurídico.
 
-## 📄 Licença
+---
 
-Código sob licença [MIT](LICENSE). Itens autorais de `configs/item_bank.yaml` sob CC BY 4.0 (licença separada,
-declarada no próprio arquivo). Microdados do ENEM não são redistribuídos.
+## 🔗 Projetos Relacionados
+
+| Projeto | Relação |
+|---|---|
+| [ThemisAI](https://github.com/Yuri-Fernando/ThemisAI) | Integração verificada contra o código real (payload de política) |
+| [AegisLLM](https://github.com/Yuri-Fernando/AegisLLM) | Integração verificada contra o código real (v0.2.0) |
+| [Argus](https://github.com/Yuri-Fernando/Argus) | Integração verificada contra o código real (data product) |
 
 ---
 
@@ -503,6 +577,13 @@ declarada no próprio arquivo). Microdados do ENEM não são redistribuídos.
 **Yuri Fernando Dubbern**
 
 Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
-Data Science · Automação · Sistemas Embarcados · Pesquisa e Desenvolvimento
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 [LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+---
+
+## Licença
+
+MIT — ver [LICENSE](LICENSE). Itens autorais de `configs/item_bank.yaml` sob CC BY 4.0 (licença separada,
+declarada no próprio arquivo). Microdados do ENEM não são redistribuídos.
