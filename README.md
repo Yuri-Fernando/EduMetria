@@ -192,31 +192,59 @@ Processo completo, com as decisões e o porquê de cada uma: [como_foi_feito.md]
 
 ## 🏗️ Arquitetura
 
-```text
-Gerador sintético (cenários S0–S11, seed)          configs/item_bank.yaml (matriz + itens autorais)
-        ↓
-Importação validada → quarentena (A2) → snapshot SHA-256
-        ↓
-TCT ──► TRI 2PL / 1PL / GRM (MML-EM) ──► EAP + posterior_sd + intervalo
-        │                     ▲
-        │          r/fit_irt.R (mirt) — referência de paridade
-        ↓
-Diagnósticos (Q3, obs×esp, dimensionalidade) · DIF (MH + LR, BH) · Validade de conteúdo (I-CVI, Aiken V)
-        ↓
-Risco point-in-time (B0–B3, escolas externas)  ← medida, sinal e risco em cartões separados
-        ↓
-PsychometricEvidenceReport (status por seção) · relatórios HTML · cards · manifest.json
-        ↓
-API FastAPI (demo ou OIDC/JWKS) ──► worker (lease/idempotência) ──► registry: candidate → released (revisão humana)
-   │  CRUD editorial: item → versão → 3 pareceres → aprovação → caderno (versão travada)
-   │  casos de apoio: proposed → under_review → approved → …   ·   copiloto restrito (/v1/copilot/ask)
-   ↓
-Persistência: SQLite  |  PostgreSQL + Row Level Security (papel da aplicação sem BYPASSRLS)
-Observabilidade: logs JSON redigidos · /metrics → Prometheus → Grafana · spans OTLP → Collector → Jaeger
-   ↓
-Integrações verificadas contra o código real: ThemisAI (policy engine + prompt security) ·
-AegisLLM (guardrails) · Argus (validador de contrato RFC-001) — status `verified_local` com commit registrado
+```mermaid
+flowchart TB
+    subgraph dados["Dados"]
+        gen["Gerador sintético<br/>cenários S0–S11, seed"]
+        bank["configs/item_bank.yaml<br/>matriz + itens autorais"]
+        imp["Importação validada<br/>quarentena A2 · SHA-256"]
+    end
+    subgraph psico["Psicometria"]
+        tct["TCT"]
+        tri["TRI 2PL / 1PL / GRM<br/>MML-EM → EAP"]
+        mirt["r/fit_irt.R (mirt)<br/>paridade"]
+        diag["Diagnósticos · DIF<br/>validade de conteúdo"]
+        risco["Risco point-in-time<br/>B0–B3"]
+        rel["PsychometricEvidenceReport<br/>HTML · cards · manifest"]
+    end
+    subgraph servico["Serviço"]
+        api["API FastAPI<br/>demo ou OIDC/JWKS"]
+        wk["Worker<br/>lease · idempotência"]
+        regi["Registry<br/>candidate → released"]
+    end
+    subgraph infra["Persistência e observabilidade"]
+        db[("SQLite · PostgreSQL + RLS")]
+        obs["Logs JSON · Prometheus<br/>Grafana · OTLP → Jaeger"]
+    end
+    integ["Integrações verified_local<br/>ThemisAI · AegisLLM · Argus"]
+    gen --> imp
+    bank --> imp
+    imp --> tct
+    tct --> tri
+    mirt -.->|"referência"| tri
+    tri --> diag
+    diag --> risco
+    risco --> rel
+    rel --> api
+    api --> wk
+    wk --> regi
+    api --> db
+    api --> obs
+    api -.-> integ
 ```
+
+| Bloco | Detalhe |
+|---|---|
+| Entrada | Gerador sintético (cenários S0–S11, seed) e `configs/item_bank.yaml` (matriz + itens autorais) → importação validada → quarentena (A2) → snapshot SHA-256 |
+| Modelos | TCT ──► TRI 2PL / 1PL / GRM (MML-EM) ──► EAP + `posterior_sd` + intervalo; `r/fit_irt.R` (mirt) como referência de paridade |
+| Diagnósticos | Q3, obs×esp, dimensionalidade · DIF (MH + LR, BH) · validade de conteúdo (I-CVI, Aiken V) |
+| Risco | Point-in-time (B0–B3, escolas externas); medida, sinal e risco em cartões separados |
+| Relatórios | `PsychometricEvidenceReport` (status por seção) · relatórios HTML · cards · `manifest.json` |
+| API e worker | API FastAPI (demo ou OIDC/JWKS) ──► worker (lease/idempotência) ──► registry: candidate → released (revisão humana) |
+| Fluxos da API | CRUD editorial: item → versão → 3 pareceres → aprovação → caderno (versão travada); casos de apoio: proposed → under_review → approved → …; copiloto restrito (`/v1/copilot/ask`) |
+| Persistência | SQLite \| PostgreSQL + Row Level Security (papel da aplicação sem BYPASSRLS) |
+| Observabilidade | Logs JSON redigidos · `/metrics` → Prometheus → Grafana · spans OTLP → Collector → Jaeger |
+| Integrações | Verificadas contra o código real: ThemisAI (policy engine + prompt security) · AegisLLM (guardrails) · Argus (validador de contrato RFC-001), status `verified_local` com commit registrado |
 
 Decisões registradas em [`docs/adr/`](docs/adr/) (ADR-001 a ADR-015).
 
