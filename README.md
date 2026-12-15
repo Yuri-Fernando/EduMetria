@@ -193,44 +193,14 @@ Processo completo, com as decisões e o porquê de cada uma: [como_foi_feito.md]
 ## 🏗️ Arquitetura
 
 ```mermaid
-flowchart TB
-    subgraph dados["Dados"]
-        gen["Gerador sintético<br/>cenários S0–S11, seed"]
-        bank["configs/item_bank.yaml<br/>matriz + itens autorais"]
-        imp["Importação validada<br/>quarentena A2 · SHA-256"]
-    end
-    subgraph psico["Psicometria"]
-        tct["TCT"]
-        tri["TRI 2PL / 1PL / GRM<br/>MML-EM → EAP"]
-        mirt["r/fit_irt.R (mirt)<br/>paridade"]
-        diag["Diagnósticos · DIF<br/>validade de conteúdo"]
-        risco["Risco point-in-time<br/>B0–B3"]
-        rel["PsychometricEvidenceReport<br/>HTML · cards · manifest"]
-    end
-    subgraph servico["Serviço"]
-        api["API FastAPI<br/>demo ou OIDC/JWKS"]
-        wk["Worker<br/>lease · idempotência"]
-        regi["Registry<br/>candidate → released"]
-    end
-    subgraph infra["Persistência e observabilidade"]
-        db[("SQLite · PostgreSQL + RLS")]
-        obs["Logs JSON · Prometheus<br/>Grafana · OTLP → Jaeger"]
-    end
-    integ["Integrações verified_local<br/>ThemisAI · AegisLLM · Argus"]
-    gen --> imp
-    bank --> imp
-    imp --> tct
-    tct --> tri
-    mirt -.->|"referência"| tri
-    tri --> diag
-    diag --> risco
-    risco --> rel
-    rel --> api
-    api --> wk
-    wk --> regi
-    api --> db
-    api --> obs
-    api -.-> integ
+flowchart LR
+    D["Dados<br/>sintéticos S0–S11<br/>item bank · importação"] --> P["Psicometria<br/>TCT · TRI 2PL/1PL/GRM<br/>DIF · risco B0–B3"]
+    M["mirt (R)<br/>paridade"] -.-> P
+    P --> R["Relatório de evidências<br/>HTML · cards · manifest"]
+    R --> A["API FastAPI<br/>worker · registry"]
+    A --> B[("SQLite /<br/>PostgreSQL + RLS")]
+    A --> O["Observabilidade<br/>Prometheus · OTLP"]
+    A -.-> I["Integrações<br/>ThemisAI · AegisLLM · Argus"]
 ```
 
 | Bloco | Detalhe |
