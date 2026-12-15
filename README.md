@@ -515,21 +515,28 @@ Paridade com R (opcional): `EDUMETRIA_RSCRIPT=<caminho do Rscript>`, `EDUMETRIA_
 
 ```text
 EduMetria/
-├── src/edumetria/      domain · simulation · data_quality · ctt · irt · dif · validity · risk
-│                       registry · reporting · observability · integrations · pipeline · worker · cli
-│                       copilot · impact · irt/linking · irt/cat · risk/multilevel · reporting/pdf
-│                       reporting/educator (Visão do Educador)
-├── apps/               api (FastAPI, auth OIDC, tracing OTel) · dashboard (Streamlit: educador + pesquisador)
-├── r/                  fit_irt.R · dif.R · cfa_ordinal.R · invariance.R · bifactor.R
-├── notebooks/          edumetria_end_to_end.ipynb (executado)
-├── scripts/            build_notebook · p2_studies · trilha_b_enem · dev_oidc
-├── configs/            item_bank · scenarios/ (S0–S11) · demo_users · support_playbooks · copilot_eval
-├── infra/postgres/     papel da aplicação sem BYPASSRLS
-├── observability/      otel-collector · prometheus + alertas · grafana (datasources + dashboard)
-├── compose.yaml        perfis core e observability
-├── tests/              unit · statistical · integration
-├── reports/            monte_carlo/ · demo_runs/ · p2/ · trilha_b_enem/ · ai4good2027/ · benchmark.json
-└── docs/               adr/ · methodology/ · impact/ · runbooks/ · presentation/ · plano/ · ai4good2027/
+├── src/edumetria/
+│   ├── ctt/ · irt/ · dif/          # psicometria (TCT, TRI, linking, CAT, DIF)
+│   ├── validity/ · risk/           # validade e risco preditivo (multinível)
+│   ├── data_quality/ · simulation/ # qualidade de dados e simulação Monte Carlo
+│   ├── reporting/                  # relatórios, PDF e Visão do Educador
+│   ├── copilot/ · impact/          # copiloto e estudos de impacto
+│   ├── domain/ · registry/         # modelo de domínio e registro de artefatos
+│   ├── integrations/ · observability/  # conectores e telemetria
+│   └── pipeline.py · worker.py · cli.py  # orquestração e CLI
+├── apps/
+│   ├── api/                        # FastAPI, OIDC, tracing OTel
+│   └── dashboard/                  # Streamlit: educador + pesquisador
+├── r/                              # fit_irt, dif, cfa_ordinal, invariance, bifactor
+├── notebooks/                      # edumetria_end_to_end.ipynb (executado)
+├── scripts/                        # build_notebook, p2_studies, trilha_b_enem
+├── configs/                        # banco de itens, cenários S0–S11, usuários demo
+├── infra/postgres/                 # papel da aplicação sem BYPASSRLS
+├── observability/                  # OTel Collector, Prometheus, Grafana
+├── tests/                          # unit, statistical, integration
+├── reports/                        # Monte Carlo, demos, P2, ENEM, benchmark
+├── docs/                           # ADRs, metodologia, runbooks, apresentação
+└── compose.yaml                    # perfis core e observability
 ```
 
 ---
