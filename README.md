@@ -486,28 +486,33 @@ Paridade com R (opcional): `EDUMETRIA_RSCRIPT=<caminho do Rscript>`, `EDUMETRIA_
 ```text
 EduMetria/
 ├── src/edumetria/
-│   ├── ctt/ · irt/ · dif/          # psicometria (TCT, TRI, linking, CAT, DIF)
-│   ├── validity/ · risk/           # validade e risco preditivo (multinível)
-│   ├── data_quality/ · simulation/ # qualidade de dados e simulação Monte Carlo
-│   ├── reporting/                  # relatórios, PDF e Visão do Educador
-│   ├── copilot/ · impact/          # copiloto e estudos de impacto
-│   ├── domain/ · registry/         # modelo de domínio e registro de artefatos
-│   ├── integrations/ · observability/  # conectores e telemetria
+│   ├── ctt/ · irt/ · dif/  # psicometria (TCT, TRI, linking, CAT, DIF)
+│   ├── validity/ · risk/   # validade e risco preditivo (multinível)
+│   ├── data_quality/       # qualidade de dados e quarentena
+│   ├── simulation/         # simulação Monte Carlo
+│   ├── reporting/          # relatórios, PDF e Visão do Educador
+│   ├── copilot/ · impact/  # copiloto e estudos de impacto
+│   ├── domain/ · registry/ # modelo de domínio e registro de artefatos
+│   ├── integrations/       # conectores
+│   ├── observability/      # telemetria
 │   └── pipeline.py · worker.py · cli.py  # orquestração e CLI
 ├── apps/
-│   ├── api/                        # FastAPI, OIDC, tracing OTel
-│   └── dashboard/                  # Streamlit: educador + pesquisador
-├── r/                              # fit_irt, dif, cfa_ordinal, invariance, bifactor
-├── notebooks/                      # edumetria_end_to_end.ipynb (executado)
-├── scripts/                        # build_notebook, p2_studies, trilha_b_enem
-├── configs/                        # banco de itens, cenários S0–S11, usuários demo
-├── infra/postgres/                 # papel da aplicação sem BYPASSRLS
-├── observability/                  # OTel Collector, Prometheus, Grafana
-├── tests/                          # unit, statistical, integration
-├── reports/                        # Monte Carlo, demos, P2, ENEM, benchmark
-├── docs/                           # ADRs, metodologia, runbooks, apresentação
-└── compose.yaml                    # perfis core e observability
+│   ├── api/                # FastAPI, OIDC, tracing OTel
+│   └── dashboard/          # Streamlit: educador + pesquisador
+├── r/                      # fit_irt, dif, cfa_ordinal, invariance, bifactor
+├── notebooks/              # edumetria_end_to_end.ipynb (executado)
+├── scripts/                # build_notebook, p2_studies, trilha_b_enem
+├── configs/                # banco de itens, cenários S0–S11, usuários demo
+├── infra/postgres/         # papel da aplicação sem BYPASSRLS
+├── observability/          # OTel Collector, Prometheus, Grafana
+├── tests/                  # unit, statistical, integration
+├── reports/                # Monte Carlo, demo_runs, P2, ENEM, benchmark
+├── docs/                   # ADRs, metodologia, runbooks, apresentação, imagens
+├── .github/workflows/      # CI
+└── compose.yaml · pyproject.toml · Makefile · CHANGELOG.md · LICENSE
 ```
+
+Não versionado (ver [`.gitignore`](.gitignore)): bancos locais (`*.db`, `*.sqlite`), `runs/` e `data/snapshots/`, `.env`, caches Python, ambientes virtuais e o plano mestre interno.
 
 ---
 
